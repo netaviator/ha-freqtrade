@@ -64,6 +64,20 @@ buttons above follow Home Assistant's normal entity permissions.
 - **`freqtrade.force_enter`** — `device_id` and `pair` (required), `side`,
   `price`, `ordertype`, `stake_amount`, `entry_tag`, `leverage`.
 
+## Dashboard
+
+[`dashboards/freqtrade.yaml`](dashboards/freqtrade.yaml) is a ready-made
+dashboard with overview tiles, a profit graph, tables of open trades and
+daily, weekly and monthly profit, and the bot controls (each asks for
+confirmation). It uses built-in cards only.
+
+1. Find your bot's entity prefix: open the device under Settings → Devices &
+   services → Freqtrade. For `sensor.my_bot_state` the prefix is `my_bot`.
+2. Copy the file and replace every `YOUR_BOT` with that prefix.
+3. Settings → Dashboards → **Add dashboard** → New dashboard from scratch.
+4. Open it, then edit → three-dot menu → **Raw configuration editor**, paste
+   and save.
+
 ## Manual verification checklist
 
 Automated tests mock every HTTP call — none of them touch a real Freqtrade
