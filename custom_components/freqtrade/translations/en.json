@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "base_url": "Base URL",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Freqtrade",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password",
+      "cannot_connect": "Failed to connect to the Freqtrade instance",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "reauth_successful": "Re-authentication was successful",
+      "already_configured": "This Freqtrade instance is already configured"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": { "name": "State" },
+      "open_trades": { "name": "Open trades" },
+      "total_profit": { "name": "Total profit" },
+      "balance": { "name": "Balance" },
+      "daily_profit": { "name": "Daily profit" },
+      "weekly_profit": { "name": "Weekly profit" },
+      "monthly_profit": { "name": "Monthly profit" }
+    },
+    "binary_sensor": {
+      "running": { "name": "Running" }
+    },
+    "switch": {
+      "trading": { "name": "Trading" },
+      "paused": { "name": "Paused" }
+    },
+    "button": {
+      "stop_buy": { "name": "Stop buy" },
+      "reload_config": { "name": "Reload config" },
+      "force_exit_all": { "name": "Force exit all" }
+    }
+  },
+  "services": {
+    "force_exit": {
+      "name": "Force exit",
+      "description": "Force-close one open trade, or all open trades.",
+      "fields": {
+        "device_id": { "name": "Device", "description": "Freqtrade bot(s) to act on." },
+        "trade_id": { "name": "Trade ID", "description": "Trade ID to close, or 'all'." },
+        "ordertype": { "name": "Order type", "description": "Order type override." },
+        "amount": { "name": "Amount", "description": "Partial exit amount." }
+      }
+    },
+    "force_enter": {
+      "name": "Force enter",
+      "description": "Force-open a new trade for a pair.",
+      "fields": {
+        "device_id": { "name": "Device", "description": "Freqtrade bot(s) to act on." },
+        "pair": { "name": "Pair", "description": "Trading pair, e.g. BTC/USDT." },
+        "side": { "name": "Side", "description": "long or short." },
+        "price": { "name": "Price", "description": "Entry price override." },
+        "ordertype": { "name": "Order type", "description": "Order type override." },
+        "stake_amount": { "name": "Stake amount", "description": "Stake amount override." },
+        "entry_tag": { "name": "Entry tag", "description": "Custom entry tag." },
+        "leverage": { "name": "Leverage", "description": "Leverage override." }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+force_exit:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: freqtrade
+          multiple: true
+    trade_id:
+      example: "all"
+      selector:
+        text:
+    ordertype:
+      selector:
+        text:
+    amount:
+      selector:
+        number:
+          min: 0
+          mode: box
+
+force_enter:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: freqtrade
+          multiple: true
+    pair:
+      required: true
+      example: "BTC/USDT"
+      selector:
+        text:
+    side:
+      selector:
+        select:
+          options:
+            - "long"
+            - "short"
+    price:
+      selector:
+        number:
+          min: 0
+          mode: box
+    ordertype:
+      selector:
+        text:
+    stake_amount:
+      selector:
+        number:
+          min: 0
+          mode: box
+    entry_tag:
+      selector:
+        text:
+    leverage:
+      selector:
+        number:
+          min: 0
+          mode: box
