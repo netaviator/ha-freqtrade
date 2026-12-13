@@ -1,0 +1,162 @@
+# Freqtrade dashboard. Replace YOUR_BOT with your bot's entity prefix.
+views:
+  - title: Freqtrade
+    path: freqtrade
+    icon: mdi:robot
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Overview
+            icon: mdi:chart-line
+          - type: tile
+            entity: sensor.YOUR_BOT_state
+            name: State
+            icon: mdi:robot
+          - type: tile
+            entity: sensor.YOUR_BOT_open_trades
+            name: Open trades
+            icon: mdi:swap-horizontal
+          - type: tile
+            entity: sensor.YOUR_BOT_total_profit
+            name: Total profit
+            icon: mdi:cash-multiple
+          - type: tile
+            entity: sensor.YOUR_BOT_balance
+            name: Balance
+            icon: mdi:wallet
+          - type: tile
+            entity: sensor.YOUR_BOT_daily_profit
+            name: Today
+            icon: mdi:calendar-today
+          - type: tile
+            entity: sensor.YOUR_BOT_weekly_profit
+            name: This week
+            icon: mdi:calendar-week
+          - type: tile
+            entity: sensor.YOUR_BOT_monthly_profit
+            name: This month
+            icon: mdi:calendar-month
+          - type: tile
+            entity: binary_sensor.YOUR_BOT_running
+            name: Running
+          - type: history-graph
+            title: Total profit
+            hours_to_show: 168
+            entities:
+              - entity: sensor.YOUR_BOT_total_profit
+                name: Total profit
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Open trades
+            icon: mdi:swap-horizontal
+          - type: markdown
+            content: |
+              {% set trades = state_attr('sensor.YOUR_BOT_open_trades', 'trades') or [] -%}
+              {% if trades -%}
+              | Pair | Profit | Profit ({{ state_attr('sensor.YOUR_BOT_state', 'stake_currency') }}) |
+              |---|---:|---:|
+              {% for t in trades -%}
+              | {{ '🟢' if t.profit_abs >= 0 else '🔴' }} {{ t.pair }} | {{ '%.2f' | format(t.profit_pct) }}% | {{ '%.2f' | format(t.profit_abs) }} |
+              {% endfor -%}
+              {% else -%}
+              No open trades.
+              {%- endif %}
+          - type: markdown
+            title: Daily profit
+            content: |
+              {% set rows = state_attr('sensor.YOUR_BOT_daily_profit', 'history') or [] -%}
+              {% if rows -%}
+              | From | Profit | Trades |
+              |---|---:|---:|
+              {% for r in rows -%}
+              | {{ r.date }} | {{ '%.2f' | format(r.profit_abs) }} | {{ r.trade_count }} |
+              {% endfor -%}
+              {% else -%}
+              No data yet.
+              {%- endif %}
+          - type: markdown
+            title: Weekly profit
+            content: |
+              {% set rows = state_attr('sensor.YOUR_BOT_weekly_profit', 'history') or [] -%}
+              {% if rows -%}
+              | From | Profit | Trades |
+              |---|---:|---:|
+              {% for r in rows -%}
+              | {{ r.date }} | {{ '%.2f' | format(r.profit_abs) }} | {{ r.trade_count }} |
+              {% endfor -%}
+              {% else -%}
+              No data yet.
+              {%- endif %}
+          - type: markdown
+            title: Monthly profit
+            content: |
+              {% set rows = state_attr('sensor.YOUR_BOT_monthly_profit', 'history') or [] -%}
+              {% if rows -%}
+              | From | Profit | Trades |
+              |---|---:|---:|
+              {% for r in rows -%}
+              | {{ r.date }} | {{ '%.2f' | format(r.profit_abs) }} | {{ r.trade_count }} |
+              {% endfor -%}
+              {% else -%}
+              No data yet.
+              {%- endif %}
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Controls
+            icon: mdi:tune
+          - type: tile
+            entity: switch.YOUR_BOT_trading
+            name: Trading
+            tap_action: &trading
+              action: toggle
+              confirmation:
+                text: Start or stop the bot?
+            icon_tap_action: *trading
+          - type: tile
+            entity: switch.YOUR_BOT_paused
+            name: Paused
+            tap_action: &paused
+              action: toggle
+              confirmation:
+                text: Pause or resume the bot?
+            icon_tap_action: *paused
+          - type: button
+            entity: button.YOUR_BOT_stop_buy
+            name: Stop buy
+            icon: mdi:cart-off
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.YOUR_BOT_stop_buy
+              confirmation:
+                text: Stop opening new trades?
+          - type: button
+            entity: button.YOUR_BOT_reload_config
+            name: Reload config
+            icon: mdi:reload
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.YOUR_BOT_reload_config
+              confirmation:
+                text: Reload the bot's configuration?
+          - type: button
+            entity: button.YOUR_BOT_force_exit_all
+            name: Force exit all
+            icon: mdi:alert-octagon
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.YOUR_BOT_force_exit_all
+              confirmation:
+                text: Force-close EVERY open trade?
